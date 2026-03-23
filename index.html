@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenTech Solutions — Impianti Fotovoltaici Residenziali e Commerciali</title>
+  <meta name="description" content="GreenTech Solutions: progettazione, vendita e installazione di impianti fotovoltaici. 40 installatori certificati su tutto il territorio nazionale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- Extra visual styles ---- */
+
+    /* Promo bar */
+    .promo-banner { letter-spacing:.01em; }
+
+    /* Hero with real photo */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0a1f0a;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center 60%;
+      opacity: .45;
+      transform: scale(1.03);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(5,30,5,.92) 0%,
+        rgba(15,55,15,.80) 40%,
+        rgba(30,80,30,.50) 75%,
+        rgba(0,0,0,.15) 100%
+      );
+    }
+    .hero .container { position: relative; z-index: 2; padding-top: 2rem; padding-bottom: 2rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(118,196,66,.18);
+      border: 1px solid rgba(118,196,66,.35);
+      color: #a8e06b;
+      font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 999px; margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow svg { width: 13px; height: 13px; fill: currentColor; }
+    .hero h1 { color: white; margin-bottom: 1.25rem; font-size: clamp(2.4rem,5.5vw,4.2rem); font-weight: 900; }
+    .hero h1 em { font-style: normal; background: linear-gradient(90deg,#76C442,#c8f0a0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { color: rgba(255,255,255,.72); font-size: 1.1rem; line-height: 1.7; max-width: 520px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex; gap: 0; margin-top: 3.5rem;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 2rem;
+    }
+    .hero-stat { flex: 1; padding-right: 2rem; border-right: 1px solid rgba(255,255,255,.1); }
+    .hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 2rem; }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat-num { font-size: 2.2rem; font-weight: 800; color: white; line-height: 1; }
+    .hero-stat-label { font-size: .78rem; color: rgba(255,255,255,.5); margin-top: .3rem; letter-spacing: .02em; }
+
+    /* Right visual panel */
+    .hero-panel {
+      background: rgba(255,255,255,.07);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .hero-panel-img {
+      width: 100%;
+      height: 220px;
+      background-image: url('https://images.unsplash.com/photo-1566093097221-ac2335b09e70?auto=format&fit=crop&w=700&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .hero-panel-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.6));
+    }
+    .hero-panel-img-label {
+      position: absolute; bottom: 1rem; left: 1.25rem;
+      color: white; font-size: .8rem; font-weight: 600;
+    }
+    .hero-panel-body { padding: 1.5rem; }
+    .hero-kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+    .hero-kpi {
+      background: rgba(118,196,66,.12);
+      border: 1px solid rgba(118,196,66,.2);
+      border-radius: 10px;
+      padding: .9rem 1rem;
+    }
+    .hero-kpi-val { font-size: 1.4rem; font-weight: 800; color: #a8e06b; line-height: 1; }
+    .hero-kpi-lbl { font-size: .7rem; color: rgba(255,255,255,.5); margin-top: .25rem; }
+    .hero-bar-row { margin-top: .25rem; }
+    .hero-bar-label { display: flex; justify-content: space-between; font-size: .72rem; color: rgba(255,255,255,.55); margin-bottom: .3rem; }
+    .hero-bar-track { height: 6px; background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; }
+    .hero-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#76C442,#c8f0a0); animation: barIn 1.6s ease forwards; transform-origin: left; }
+    @keyframes barIn { from{width:0} }
+    .hero-badge-row { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .hbadge {
+      font-size: .68rem; font-weight: 600; padding: .25rem .65rem;
+      border-radius: 999px; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.7);
+    }
+
+    /* Trusted by bar */
+    .trust-bar {
+      background: #f8faf8;
+      border-bottom: 1px solid #e8f5e9;
+      padding: 1.25rem 0;
+    }
+    .trust-bar-inner {
+      display: flex; align-items: center; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    }
+    .trust-label { font-size: .75rem; color: #888; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+    .trust-logos { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; justify-content: center; }
+    .trust-logo {
+      font-size: .8rem; font-weight: 700; color: #9e9e9e;
+      letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+      transition: color .2s;
+    }
+    .trust-logo:hover { color: var(--green-main); }
+
+    /* Stats counter bar */
+    .stats-bar { background: var(--dark); padding: 3.5rem 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(255,255,255,.06); border-radius: 16px; overflow: hidden; }
+    .stat-item { background: var(--dark); padding: 2rem 1.5rem; text-align: center; }
+    .stat-num { font-size: 2.8rem; font-weight: 900; color: #76C442; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: .5rem; letter-spacing: .03em; }
+
+    /* Why us section - image split */
+    .why-section { padding: 5rem 0; background: white; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .why-img {
+      position: relative; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,.18);
+    }
+    .why-img img { width: 100%; height: 480px; object-fit: cover; display: block; }
+    .why-img-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    }
+    .why-img-badge-icon {
+      width: 44px; height: 44px; background: var(--green-tint);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .why-img-badge-icon svg { width: 22px; height: 22px; fill: var(--green-main); }
+    .why-img-badge-num { font-size: 1.5rem; font-weight: 800; color: var(--dark); line-height: 1; }
+    .why-img-badge-lbl { font-size: .75rem; color: var(--gray-400); margin-top: .1rem; }
+    .why-cert-strip {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      display: flex; flex-direction: column; gap: .4rem;
+    }
+    .wcert {
+      background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+      border-radius: 8px; padding: .3rem .65rem;
+      font-size: .68rem; font-weight: 700; color: var(--green-dark);
+      border: 1px solid rgba(46,125,50,.2);
+    }
+    .why-content { }
+    .why-features { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .why-feature {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.25rem; border-radius: 12px; border: 1px solid transparent;
+      transition: all .25s;
+    }
+    .why-feature:hover { background: var(--green-tint); border-color: var(--green-pale); }
+    .why-feature-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--green-tint); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .why-feature-icon svg { width: 22px; height: 22px; fill: var(--green-main); }
+    .why-feature h4 { color: var(--dark); font-size: .95rem; margin-bottom: .3rem; }
+    .why-feature p { font-size: .875rem; line-height: 1.6; }
+
+    /* Products section */
+    .products-section { padding: 5rem 0; background: #f7fbf7; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(290px,1fr)); gap: 1.75rem; }
+    .product-card {
+      background: white; border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.07);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.12); }
+    .product-card-img {
+      height: 200px; position: relative; overflow: hidden;
+    }
+    .product-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s;
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.05); }
+    .product-card-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.5) 0%, transparent 60%);
+    }
+    .product-badge {
+      position: absolute; top: .75rem; left: .75rem;
+      background: var(--green-main); color: white;
+      font-size: .68rem; font-weight: 700; padding: .25rem .65rem;
+      border-radius: 999px; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .product-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .product-body h3 { color: var(--dark); margin-bottom: .5rem; font-size: 1.1rem; }
+    .product-body p { font-size: .875rem; flex: 1; line-height: 1.65; }
+    .product-specs { display: flex; gap: .5rem; flex-wrap: wrap; margin: .85rem 0; }
+    .spec-pill { font-size: .7rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; background: #f0f0f0; color: #555; }
+    .product-price { margin-top: auto; padding-top: 1rem; border-top: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; }
+    .price-val { font-size: 1.5rem; font-weight: 800; color: var(--green-main); }
+    .price-sub { font-size: .7rem; color: var(--gray-400); font-weight: 400; display: block; }
+
+    /* Promo section */
+    .promo-full {
+      position: relative; overflow: hidden;
+      background: #0a1f0a;
+      border-radius: 24px;
+    }
+    .promo-bg-img {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1400&q=75');
+      background-size: cover; background-position: center;
+      opacity: .25;
+    }
+    .promo-full-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(10,30,10,.97) 0%, rgba(20,80,20,.85) 50%, rgba(40,100,40,.6) 100%);
+    }
+    .promo-full-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 4rem; align-items: center;
+      padding: 3.5rem;
+    }
+    .promo-kicker {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(249,168,37,.18); border: 1px solid rgba(249,168,37,.35);
+      color: #F9A825; font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .3rem .85rem; border-radius: 999px; margin-bottom: 1rem;
+    }
+    .promo-full h2 { color: white; margin-bottom: .75rem; font-size: clamp(1.6rem,3vw,2.4rem); }
+    .promo-full p { color: rgba(255,255,255,.75); max-width: 520px; font-size: .95rem; }
+    .promo-code-pill {
+      display: inline-flex; align-items: center; gap: .75rem;
+      background: rgba(255,255,255,.1); border: 1px dashed rgba(255,255,255,.35);
+      border-radius: 8px; padding: .6rem 1.2rem;
+      margin-top: 1.25rem; font-size: .875rem; color: rgba(255,255,255,.8);
+    }
+    .promo-code-pill strong { color: #F9A825; font-size: 1rem; letter-spacing: .08em; }
+    .promo-price-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px; padding: 2rem 2.5rem;
+      text-align: center; min-width: 200px;
+    }
+    .promo-price-card .old { font-size: .9rem; color: rgba(255,255,255,.4); text-decoration: line-through; }
+    .promo-price-card .new { font-size: 3rem; font-weight: 900; color: #F9A825; line-height: 1.05; }
+    .promo-price-card .note { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: .4rem; }
+    .promo-price-card .scad { font-size: .75rem; color: rgba(255,255,255,.45); margin-top: 1rem; padding-top: .75rem; border-top: 1px solid rgba(255,255,255,.12); }
+
+    /* How it works */
+    .how-section { padding: 5rem 0; background: white; }
+    .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .how-img { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.15); }
+    .how-img img { width: 100%; height: 440px; object-fit: cover; }
+    .how-steps { display: flex; flex-direction: column; gap: .75rem; }
+    .how-step {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      padding: 1.25rem; border-radius: 14px; border: 1.5px solid transparent;
+      cursor: default; transition: all .25s;
+    }
+    .how-step:hover { background: var(--green-tint); border-color: var(--green-pale); }
+    .how-step-num {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--green-light), var(--green-dark));
+      color: white; font-weight: 800; font-size: .95rem;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(46,125,50,.3);
+    }
+    .how-step h4 { color: var(--dark); margin-bottom: .25rem; }
+    .how-step p { font-size: .85rem; line-height: 1.6; }
+    .how-step-time { font-size: .72rem; color: var(--green-main); font-weight: 600; margin-top: .35rem; }
+
+    /* Testimonials */
+    .testi-section { padding: 5rem 0; background: linear-gradient(180deg,#f7fbf7 0%,white 100%); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .testi-card {
+      background: white; border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.07);
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+    .testi-quote {
+      font-size: 2.5rem; line-height: 1; color: var(--green-pale);
+      font-family: Georgia, serif; margin-bottom: .5rem;
+    }
+    .testi-text { font-size: .9rem; line-height: 1.75; color: var(--gray-600); font-style: italic; }
+    .testi-stars { display: flex; gap: .2rem; margin: 1rem 0 .75rem; }
+    .testi-star { color: #F9A825; font-size: .9rem; }
+    .testi-author { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #f5f5f5; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--green-pale); flex-shrink: 0;
+    }
+    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testi-name { font-weight: 700; font-size: .9rem; color: var(--dark); }
+    .testi-loc { font-size: .75rem; color: var(--gray-400); }
+
+    /* Savings calculator visual */
+    .savings-section { padding: 5rem 0; background: var(--dark); }
+    .savings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .savings-visual {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .sav-title { color: white; font-size: .8rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1.5rem; color: rgba(255,255,255,.5); }
+    .sav-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .sav-col { border-radius: 12px; padding: 1.25rem; }
+    .sav-col.before { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+    .sav-col.after { background: rgba(118,196,66,.1); border: 1px solid rgba(118,196,66,.2); }
+    .sav-col-label { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .75rem; }
+    .sav-col.before .sav-col-label { color: rgba(255,255,255,.4); }
+    .sav-col.after .sav-col-label { color: #76C442; }
+    .sav-amount { font-size: 2rem; font-weight: 800; line-height: 1; }
+    .sav-col.before .sav-amount { color: rgba(255,255,255,.6); }
+    .sav-col.after .sav-amount { color: #a8e06b; }
+    .sav-sub { font-size: .72rem; margin-top: .3rem; }
+    .sav-col.before .sav-sub { color: rgba(255,255,255,.35); }
+    .sav-col.after .sav-sub { color: rgba(118,196,66,.6); }
+    .sav-bar-section { margin-bottom: 1rem; }
+    .sav-bar-lbl { display: flex; justify-content: space-between; font-size: .72rem; color: rgba(255,255,255,.45); margin-bottom: .35rem; }
+    .sav-bar-track { height: 8px; background: rgba(255,255,255,.06); border-radius: 99px; overflow: hidden; }
+    .sav-bar-fill { height: 100%; border-radius: 99px; }
+    .sav-bar-fill.green { background: linear-gradient(90deg,#4CAF50,#76C442); }
+    .sav-bar-fill.red { background: rgba(255,255,255,.2); }
+    .sav-saving-pill {
+      background: rgba(118,196,66,.15); border: 1px solid rgba(118,196,66,.25);
+      border-radius: 10px; padding: 1rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sav-saving-pill .lbl { font-size: .75rem; color: rgba(255,255,255,.5); }
+    .sav-saving-pill .val { font-size: 1.5rem; font-weight: 800; color: #76C442; }
+    .savings-content { }
+    .savings-content h2 { color: white; margin-bottom: 1rem; }
+    .savings-content p { color: rgba(255,255,255,.65); font-size: .95rem; line-height: 1.75; }
+    .savings-list { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.75rem; }
+    .savings-item { display: flex; align-items: center; gap: .85rem; }
+    .savings-item-dot { width: 8px; height: 8px; border-radius: 50%; background: #76C442; flex-shrink: 0; }
+    .savings-item span { color: rgba(255,255,255,.7); font-size: .9rem; }
+
+    /* FAQ */
+    .faq-section { padding: 5rem 0; background: #f7fbf7; }
+
+    /* CTA finale */
+    .final-cta {
+      position: relative; overflow: hidden;
+      padding: 6rem 0;
+    }
+    .final-cta-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=75');
+      background-size: cover; background-position: center;
+    }
+    .final-cta-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,40,10,.93) 0%, rgba(20,80,20,.88) 100%);
+    }
+    .final-cta .container { position: relative; z-index: 1; text-align: center; }
+    .final-cta h2 { color: white; font-size: clamp(1.8rem,4vw,3rem); margin-bottom: 1rem; }
+    .final-cta p { color: rgba(255,255,255,.75); font-size: 1.05rem; max-width: 540px; margin: 0 auto 2.5rem; }
+    .final-cta-actions { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: white; color: var(--green-dark);
+      font-weight: 700; font-size: .95rem;
+      padding: .9rem 2rem; border-radius: 8px;
+      transition: all .25s;
+    }
+    .btn-white:hover { background: var(--green-tint); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,.2); }
+    .btn-ghost-white {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: white;
+      font-weight: 600; font-size: .95rem;
+      padding: .9rem 2rem; border-radius: 8px;
+      border: 2px solid rgba(255,255,255,.35);
+      transition: all .25s;
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-panel { display: none; }
+      .hero-stats { gap: 0; }
+      .why-grid, .how-grid, .savings-grid { grid-template-columns: 1fr; }
+      .why-img img, .how-img img { height: 320px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .promo-full-inner { grid-template-columns: 1fr; }
+      .promo-price-card { max-width: 280px; }
+    }
+    @media (max-width: 768px) {
+      .hero { min-height: auto; padding: 5rem 0 4rem; }
+      .hero h1 { font-size: 2.2rem; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .hero-stat { padding: 0 1rem; }
+      .hero-stat:first-child { padding-left: 0; }
+      .hero-stat:last-child { padding-right: 0; }
+      .promo-full-inner { padding: 2rem; }
+      .sav-compare { grid-template-columns: 1fr; }
+      .trust-logos { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    🌱 <strong>Promozione Primavera 2026</strong> — Sconto 10% + Batteria StoragePlus a €3.990 &nbsp;·&nbsp; Codice: <strong>PRIMAVERA26</strong> &nbsp;|&nbsp; <a href="#promo">Scopri l'offerta ↓</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2s-3 0-5 3c2.5-1.5 5-1.5 5-1.5S13 10 11 12H9c0-2 2-4 2-4s-5 1-5 6h2c0-3 3-4 3-4a9 9 0 0 1-1 4H6l-1 2c1.5-.5 3-1 4-2 0 0 4 1 8-1 0-4 1-6 2-8-1 0-1 0-2 1z"/></svg>
+          </div>
+          GreenTech Solutions
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="chi-siamo.html">Chi Siamo</a></li>
+          <li><a href="prodotti.html">Prodotti</a></li>
+          <li><a href="installazione.html">Installazione</a></li>
+          <li><a href="sostenibilita.html">Sostenibilità</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="assistenza.html">Assistenza</a></li>
+          <li><a href="assistenza.html#preventivo" class="nav-cta">Preventivo Gratuito</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="chi-siamo.html">Chi Siamo</a>
+        <a href="prodotti.html">Prodotti</a>
+        <a href="installazione.html">Installazione</a>
+        <a href="sostenibilita.html">Sostenibilità</a>
+        <a href="faq.html">FAQ</a>
+        <a href="assistenza.html">Assistenza</a>
+        <a href="assistenza.html#preventivo" class="nav-cta" style="margin-top:.5rem;display:block;text-align:center;">Preventivo Gratuito</a>
+      </nav>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left content -->
+        <div class="hero-content fade-in">
+          <div class="hero-eyebrow">
+            <svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+            Leader nel fotovoltaico italiano dal 2015
+          </div>
+          <h1>Produci la tua<br/><em>energia pulita.</em><br/>Ogni giorno.</h1>
+          <p class="hero-sub">GreenTech Solutions progetta e installa impianti fotovoltaici su misura per abitazioni e aziende. 40 installatori certificati, assistenza continua, zero bollette.</p>
+          <div class="hero-actions">
+            <a href="assistenza.html#preventivo" class="btn-primary" style="font-size:1rem;padding:.95rem 2rem;">
+              Preventivo Gratuito →
+            </a>
+            <a href="prodotti.html" class="btn-outline" style="font-size:1rem;padding:.95rem 2rem;">
+              Scopri i Prodotti
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-target="1200" data-suffix="+">1.200+</div>
+              <div class="hero-stat-label">Impianti installati</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-target="40">40</div>
+              <div class="hero-stat-label">Installatori certificati</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num" data-target="4800" data-suffix=" t">4.800 t</div>
+              <div class="hero-stat-label">CO₂ evitata</div>
+            </div>
+          </div>
+        </div>
+        <!-- Right panel -->
+        <div class="hero-panel fade-in" style="transition-delay:.2s;">
+          <div class="hero-panel-img">
+            <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=700&q=80" alt="Tecnico che installa pannelli solari" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <div class="hero-panel-img-overlay"></div>
+            <div class="hero-panel-img-label">Installazione residenziale — Modena, 2025</div>
+          </div>
+          <div class="hero-panel-body">
+            <div class="hero-kpi-row">
+              <div class="hero-kpi">
+                <div class="hero-kpi-val">8,4 MWh</div>
+                <div class="hero-kpi-lbl">Prod. annua media 6kW</div>
+              </div>
+              <div class="hero-kpi">
+                <div class="hero-kpi-val">~70%</div>
+                <div class="hero-kpi-lbl">Autoconsumo tipico</div>
+              </div>
+            </div>
+            <div class="hero-bar-row">
+              <div class="hero-bar-label"><span>Autoconsumo</span><span>70%</span></div>
+              <div class="hero-bar-track"><div class="hero-bar-fill" style="width:70%"></div></div>
+            </div>
+            <div class="hero-bar-row" style="margin-top:.6rem;">
+              <div class="hero-bar-label"><span>Energia dalla rete</span><span>30%</span></div>
+              <div class="hero-bar-track"><div class="hero-bar-fill" style="width:30%;background:rgba(255,255,255,.2)"></div></div>
+            </div>
+            <div class="hero-badge-row">
+              <span class="hbadge">ISO 9001</span>
+              <span class="hbadge">IEC 61215</span>
+              <span class="hbadge">GSE Certificato</span>
+              <span class="hbadge">PV CYCLE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-bar-inner">
+        <span class="trust-label">Certificati da</span>
+        <div class="trust-logos">
+          <span class="trust-logo">ISO 9001:2015</span>
+          <span class="trust-logo">ISO 14001:2015</span>
+          <span class="trust-logo">IEC 61215</span>
+          <span class="trust-logo">IEC 61730</span>
+          <span class="trust-logo">PV CYCLE</span>
+          <span class="trust-logo">GSE Partner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num" data-target="1200" data-suffix="+">1.200+</div>
+          <div class="stat-label">Impianti installati nel 2025</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="4800" data-suffix=" t">4.800 t</div>
+          <div class="stat-label">CO₂ evitata complessivamente</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="40">40</div>
+          <div class="stat-label">Installatori certificati</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="10">10</div>
+          <div class="stat-label">Anni di esperienza</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WHY US ===== -->
+  <section class="why-section">
+    <div class="container">
+      <div class="why-grid">
+        <!-- Image side -->
+        <div class="why-img fade-in-left">
+          <img src="https://images.unsplash.com/photo-1548075170-9ef9b4e49e0a?auto=format&fit=crop&w=800&q=80" alt="Pannelli solari su tetto" loading="lazy" />
+          <div class="why-cert-strip">
+            <span class="wcert">✓ ISO 9001</span>
+            <span class="wcert">✓ ISO 14001</span>
+          </div>
+          <div class="why-img-badge">
+            <div class="why-img-badge-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            </div>
+            <div>
+              <div class="why-img-badge-num">25 anni</div>
+              <div class="why-img-badge-lbl">Garanzia rendimento pannelli</div>
+            </div>
+          </div>
+        </div>
+        <!-- Features side -->
+        <div class="why-content fade-in-right">
+          <div class="section-eyebrow">Perché sceglierci</div>
+          <h2 style="color:var(--dark);margin:1rem 0 .5rem;">Il partner che ti segue per tutta la vita dell'impianto</h2>
+          <p>Dalla consulenza iniziale all'assistenza post-vendita, ogni fase è curata da tecnici certificati e un team dedicato sempre raggiungibile.</p>
+          <div class="why-features">
+            <div class="why-feature">
+              <div class="why-feature-icon">
+                <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <h4>Installazione in 2–3 giorni</h4>
+                <p>Tecnici certificati intervengono rapidamente. Gestiamo noi CILA, pratiche GSE e Scambio sul Posto senza farti perdere un minuto.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h4>Detrazione fiscale 50% in 10 anni</h4>
+                <p>I nostri impianti sono idonei alla detrazione IRPEF del 50%. Ti guidiamo nella documentazione necessaria.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-icon">
+                <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <h4>App Monitor in tempo reale</h4>
+                <p>Produzione, consumi, stato batteria e storico tutto in un'app gratuita per iOS e Android. Segnala guasti con un tap.</p>
+              </div>
+            </div>
+            <div class="why-feature">
+              <div class="why-feature-icon">
+                <svg viewBox="0 0 24 24"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h4>Assistenza lun–sab 8:00–20:00</h4>
+                <p>Guasto? Intervento entro 48h per problemi ordinari, 24h se l'impianto è fermo. Emergenze 24/7 con GreenCare.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="products-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Catalogo</div>
+        <h2>Prodotti ad alta efficienza</h2>
+        <p>Pannelli monocristallini, inverter ibridi e sistemi di accumulo per la massima indipendenza energetica. Tutti certificati, tutti garantiti.</p>
+      </div>
+      <div class="product-grid">
+        <!-- EcoMax 400W -->
+        <div class="product-card fade-in">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=600&q=80" alt="Pannello solare EcoMax 400W" loading="lazy" />
+            <div class="product-card-img-overlay"></div>
+            <span class="product-badge">Bestseller</span>
+          </div>
+          <div class="product-body">
+            <h3>Pannello EcoMax 400W</h3>
+            <p>Monocristallino ad alta efficienza. Resa ottimale anche con bassa irradianza, garanzia rendimento 25 anni.</p>
+            <div class="product-specs">
+              <span class="spec-pill">21,5% efficienza</span>
+              <span class="spec-pill">1722×1134 mm</span>
+              <span class="spec-pill">19,5 kg</span>
+            </div>
+            <div class="product-price">
+              <div><span class="price-val">€189</span><span class="price-sub">IVA esclusa</span></div>
+              <a href="prodotti.html" class="btn-sm">Dettagli →</a>
+            </div>
+          </div>
+        </div>
+        <!-- EcoMax 500W -->
+        <div class="product-card fade-in">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="Pannello solare bifacciale EcoMax 500W" loading="lazy" />
+            <div class="product-card-img-overlay"></div>
+            <span class="product-badge" style="background:#1565C0;">Bifacciale</span>
+          </div>
+          <div class="product-body">
+            <h3>Pannello EcoMax 500W</h3>
+            <p>Tecnologia bifacciale per massimizzare la produzione. Ideale per grandi superfici e installazioni a terra.</p>
+            <div class="product-specs">
+              <span class="spec-pill">22,3% efficienza</span>
+              <span class="spec-pill">2094×1038 mm</span>
+              <span class="spec-pill">24 kg</span>
+            </div>
+            <div class="product-price">
+              <div><span class="price-val">€249</span><span class="price-sub">IVA esclusa</span></div>
+              <a href="prodotti.html" class="btn-sm">Dettagli →</a>
+            </div>
+          </div>
+        </div>
+        <!-- Inverter -->
+        <div class="product-card fade-in">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1638389814152-72f32808ae5e?auto=format&fit=crop&w=600&q=80" alt="Inverter ibrido SmartGrid" loading="lazy" />
+            <div class="product-card-img-overlay"></div>
+            <span class="product-badge" style="background:#E65100;">Ibrido</span>
+          </div>
+          <div class="product-body">
+            <h3>Inverter SmartGrid 5kW</h3>
+            <p>Cuore intelligente del sistema: ottimizza l'autoconsumo, gestisce la batteria e si connette all'app Monitor.</p>
+            <div class="product-specs">
+              <span class="spec-pill">5 kW</span>
+              <span class="spec-pill">Monofase</span>
+              <span class="spec-pill">10 anni garanzia</span>
+            </div>
+            <div class="product-price">
+              <div><span class="price-val">€1.490</span><span class="price-sub">IVA esclusa</span></div>
+              <a href="prodotti.html" class="btn-sm">Dettagli →</a>
+            </div>
+          </div>
+        </div>
+        <!-- Batteria -->
+        <div class="product-card fade-in">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=600&q=80" alt="Sistema di accumulo StoragePlus" loading="lazy" />
+            <div class="product-card-img-overlay"></div>
+            <span class="product-badge" style="background:#6A1B9A;">6.000 cicli</span>
+          </div>
+          <div class="product-body">
+            <h3>Batteria StoragePlus 10kWh</h3>
+            <p>Accumulo LFP sicuro e duraturo. Blackout? L'impianto continua ad alimentare casa senza interruzioni.</p>
+            <div class="product-specs">
+              <span class="spec-pill">10 kWh</span>
+              <span class="spec-pill">Tecnologia LFP</span>
+              <span class="spec-pill">10 anni garanzia</span>
+            </div>
+            <div class="product-price">
+              <div><span class="price-val">€4.990</span><span class="price-sub">IVA esclusa</span></div>
+              <a href="prodotti.html" class="btn-sm">Dettagli →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:2.5rem;">
+        <a href="prodotti.html" class="btn-primary">Vedi tutto il catalogo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO ===== -->
+  <section class="section-sm" id="promo">
+    <div class="container">
+      <div class="promo-full fade-in">
+        <div class="promo-bg-img"></div>
+        <div class="promo-full-overlay"></div>
+        <div class="promo-full-inner">
+          <div>
+            <div class="promo-kicker">🌸 Promozione Primavera 2026</div>
+            <h2>Solare + Accumulo al miglior prezzo dell'anno</h2>
+            <p>Dal 1° marzo al 30 aprile 2026: sconto 10% sul kit residenziale 6kW e batteria StoragePlus al prezzo speciale. Cumulabile con la detrazione fiscale 50%.</p>
+            <div class="promo-code-pill">
+              Codice promo: <strong>PRIMAVERA26</strong>
+            </div>
+            <p style="font-size:.8rem;color:rgba(255,255,255,.4);margin-top:.75rem;" id="promo-countdown">Caricamento...</p>
+            <a href="assistenza.html#preventivo" class="btn-primary" style="margin-top:1.75rem;display:inline-flex;font-size:.95rem;">
+              Richiedi Preventivo con Codice →
+            </a>
+          </div>
+          <div>
+            <div class="promo-price-card">
+              <div class="old">€4.990</div>
+              <div class="new">€3.990</div>
+              <div class="note">Batteria StoragePlus 10kWh<br/>IVA esclusa</div>
+              <div class="scad">Ordini entro <strong style="color:rgba(255,255,255,.75);">30 aprile 2026</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-section">
+    <div class="container">
+      <div class="how-grid">
+        <!-- Image -->
+        <div class="how-img fade-in-left">
+          <img src="https://images.unsplash.com/photo-1534237710431-e2fc698436d0?auto=format&fit=crop&w=800&q=80" alt="Tecnici al lavoro su un impianto fotovoltaico" loading="lazy" />
+        </div>
+        <!-- Steps -->
+        <div class="fade-in-right">
+          <div class="section-eyebrow">Come funziona</div>
+          <h2 style="color:var(--dark);margin:1rem 0 1.75rem;">Dall'idea all'impianto in 5 passi chiari</h2>
+          <div class="how-steps">
+            <div class="how-step">
+              <div class="how-step-num">1</div>
+              <div>
+                <h4>Sopralluogo gratuito</h4>
+                <p>Un tecnico valuta tetto, esposizione e impianto elettrico in circa 1 ora.</p>
+                <div class="how-step-time">Gratuito · senza impegno</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step-num">2</div>
+              <div>
+                <h4>Progetto & preventivo</h4>
+                <p>Entro 5 giorni lavorativi ricevi progetto tecnico e preventivo definitivo tutto incluso.</p>
+                <div class="how-step-time">Entro 5 giorni lavorativi</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step-num">3</div>
+              <div>
+                <h4>Pratiche burocratiche</h4>
+                <p>CILA, connessione GSE, Scambio sul Posto: ci occupiamo noi di tutto.</p>
+                <div class="how-step-time">Zero stress per te</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step-num">4</div>
+              <div>
+                <h4>Installazione in campo</h4>
+                <p>Tecnici certificati installano l'impianto completo in 2–3 giorni lavorativi.</p>
+                <div class="how-step-time">2–3 giorni lavorativi</div>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step-num">5</div>
+              <div>
+                <h4>Collaudo & attivazione</h4>
+                <p>Collaudo elettrico, connessione alla rete e accesso all'app GreenTech Monitor.</p>
+                <div class="how-step-time">L'impianto è online!</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:2rem;">
+            <a href="installazione.html" class="btn-primary">Tutti i dettagli →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SAVINGS ===== -->
+  <section class="savings-section">
+    <div class="container">
+      <div class="savings-grid">
+        <!-- Visual -->
+        <div class="savings-visual fade-in-left">
+          <div class="sav-title">Confronto bolletta annua media</div>
+          <div class="sav-compare">
+            <div class="sav-col before">
+              <div class="sav-col-label">Senza impianto</div>
+              <div class="sav-amount">€1.800</div>
+              <div class="sav-sub">costo annuo stimato</div>
+            </div>
+            <div class="sav-col after">
+              <div class="sav-col-label">Con GreenTech</div>
+              <div class="sav-amount">~€360</div>
+              <div class="sav-sub">costo residuo dalla rete</div>
+            </div>
+          </div>
+          <div class="sav-bar-section">
+            <div class="sav-bar-lbl"><span>Autoconsumo da fotovoltaico</span><span>80%</span></div>
+            <div class="sav-bar-track"><div class="sav-bar-fill green" style="width:80%"></div></div>
+          </div>
+          <div class="sav-bar-section" style="margin-top:.6rem;">
+            <div class="sav-bar-lbl"><span>Energia ancora dalla rete</span><span>20%</span></div>
+            <div class="sav-bar-track"><div class="sav-bar-fill red" style="width:20%"></div></div>
+          </div>
+          <div class="sav-saving-pill" style="margin-top:1.25rem;">
+            <div>
+              <div class="lbl">Risparmio annuo stimato</div>
+              <div class="val">≈ €1.440</div>
+            </div>
+            <div style="font-size:2rem;">💚</div>
+          </div>
+          <p style="font-size:.7rem;color:rgba(255,255,255,.3);margin-top:.75rem;">*Stima su kit 6kW + batteria StoragePlus. Valori indicativi, dipendono dai consumi e dalla localizzazione geografica.</p>
+        </div>
+        <!-- Text -->
+        <div class="savings-content fade-in-right">
+          <div class="section-eyebrow" style="background:rgba(118,196,66,.15);color:#76C442;">Il tuo risparmio</div>
+          <h2 style="margin:1rem 0 1rem;">L'impianto si ripaga da solo in 6–8 anni</h2>
+          <p>Con un kit residenziale da 6kW e batteria StoragePlus, una famiglia media italiana può abbattere l'80% della bolletta elettrica, recuperando l'investimento in pochi anni.</p>
+          <div class="savings-list">
+            <div class="savings-item">
+              <div class="savings-item-dot"></div>
+              <span>Detrazione fiscale 50% spalmata su 10 anni</span>
+            </div>
+            <div class="savings-item">
+              <div class="savings-item-dot"></div>
+              <span>Scambio sul Posto: valorizza l'energia in eccesso con il GSE</span>
+            </div>
+            <div class="savings-item">
+              <div class="savings-item-dot"></div>
+              <span>Indipendenza dai rincari del prezzo dell'energia</span>
+            </div>
+            <div class="savings-item">
+              <div class="savings-item-dot"></div>
+              <span>Protezione dai blackout con batteria StoragePlus</span>
+            </div>
+            <div class="savings-item">
+              <div class="savings-item-dot"></div>
+              <span>Valore dell'immobile in aumento (classe energetica)</span>
+            </div>
+          </div>
+          <a href="assistenza.html#preventivo" class="btn-primary" style="margin-top:2rem;display:inline-flex;">
+            Calcola il tuo risparmio →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testi-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Clienti soddisfatti</div>
+        <h2>Cosa dicono di noi</h2>
+        <p>Oltre 1.200 famiglie e aziende hanno scelto GreenTech Solutions. Ecco alcune delle loro esperienze.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card fade-in">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Ho installato il kit da 6kW con la batteria a marzo. Già da aprile la bolletta è scesa da €180 a €22. Un investimento che si vede subito. Il team è stato professionale e preciso in ogni fase.</p>
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Marco R." loading="lazy" />
+            </div>
+            <div>
+              <div class="testi-name">Marco R.</div>
+              <div class="testi-loc">Bologna — Kit 6kW + StoragePlus</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card fade-in">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Gestiscono tutto loro, dalla pratica in Comune al GSE. Io non ho fatto nulla. L'app Monitor è fantastica, guardo la produzione in tempo reale dal telefono. Consiglio GreenTech a tutti.</p>
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" alt="Laura M." loading="lazy" />
+            </div>
+            <div>
+              <div class="testi-name">Laura M.</div>
+              <div class="testi-loc">Modena — Kit 6kW residenziale</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card fade-in">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Per la nostra azienda abbiamo installato un impianto da 30kW. L'assistenza post-vendita è eccellente, il pacchetto GreenCare ci garantisce tranquillità. Risparmio verificato: oltre €12.000 l'anno.</p>
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <div class="testi-author">
+            <div class="testi-avatar">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80" alt="Stefano B." loading="lazy" />
+            </div>
+            <div>
+              <div class="testi-name">Stefano B.</div>
+              <div class="testi-loc">Reggio Emilia — Impianto commerciale 30kW</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ preview ===== -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Domande Frequenti</div>
+        <h2>Hai ancora dubbi?</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <h4>Quanto tempo richiede l'installazione?</h4>
+            <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-answer"><p>L'installazione standard richiede 2–3 giorni lavorativi. Prima dell'installazione gestiamo noi tutte le pratiche burocratiche (CILA, GSE), il cui tempo varia in base al Comune.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <h4>Posso usufruire delle detrazioni fiscali?</h4>
+            <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-answer"><p>Sì, gli impianti fotovoltaici beneficiano della detrazione fiscale del 50% in 10 anni per le ristrutturazioni edilizie, nei limiti previsti dalla normativa vigente.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <h4>Cosa succede in caso di blackout?</h4>
+            <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          </div>
+          <div class="faq-answer"><p>Con la batteria StoragePlus e l'inverter SmartGrid, il sistema passa automaticamente in modalità backup e continua ad alimentare i carichi essenziali della casa senza interruzione.</p></div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:2.5rem;">
+        <a href="faq.html" class="btn-primary">Tutte le FAQ →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final-cta">
+    <div class="final-cta-bg"></div>
+    <div class="final-cta-overlay"></div>
+    <div class="container">
+      <div class="fade-in">
+        <div class="section-eyebrow" style="background:rgba(118,196,66,.18);color:#a8e06b;display:inline-block;margin-bottom:1.25rem;">Inizia subito</div>
+        <h2>Pronto a produrre la tua energia?</h2>
+        <p>Sopralluogo e preventivo completamente gratuiti e senza impegno. Rispondiamo entro 1 giorno lavorativo.</p>
+        <div class="final-cta-actions">
+          <a href="assistenza.html#preventivo" class="btn-white">
+            Richiedi Preventivo Gratuito
+          </a>
+          <a href="tel:0591234567" class="btn-ghost-white">
+            📞 059 123 4567
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2s-3 0-5 3c2.5-1.5 5-1.5 5-1.5S13 10 11 12H9c0-2 2-4 2-4s-5 1-5 6h2c0-3 3-4 3-4a9 9 0 0 1-1 4H6l-1 2c1.5-.5 3-1 4-2 0 0 4 1 8-1 0-4 1-6 2-8-1 0-1 0-2 1z"/></svg>
+            </div>
+            GreenTech Solutions
+          </a>
+          <p>Specialisti nel fotovoltaico residenziale e commerciale dal 2015. Fondata a Modena, operiamo su tutto il territorio nazionale.</p>
+          <p style="margin-top:.75rem;font-size:.8rem;color:rgba(255,255,255,.35);">ISO 9001:2015 · ISO 14001:2015 · PV CYCLE</p>
+        </div>
+        <div class="footer-col">
+          <h5>Azienda</h5>
+          <ul>
+            <li><a href="chi-siamo.html">Chi Siamo</a></li>
+            <li><a href="sostenibilita.html">Sostenibilità</a></li>
+            <li><a href="sostenibilita.html#certificazioni">Certificazioni</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Soluzioni</h5>
+          <ul>
+            <li><a href="prodotti.html">Catalogo Prodotti</a></li>
+            <li><a href="installazione.html">Iter Installazione</a></li>
+            <li><a href="prodotti.html#garanzie">Garanzie</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h5>Contatti</h5>
+          <p>📍 Via dell'Innovazione 12, 41121 Modena</p>
+          <p>📞 <strong><a href="tel:0591234567">059 123 4567</a></strong></p>
+          <p>✉️ <a href="mailto:info@greentechsolutions.it">info@greentechsolutions.it</a></p>
+          <p style="margin-top:.5rem;font-size:.78rem;color:rgba(255,255,255,.4);">Lun–Ven 9:00–18:00<br/>Assistenza: Lun–Sab 8:00–20:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GreenTech Solutions S.r.l. — P.IVA 03456789012</span>
+        <div style="display:flex;gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <a href="assistenza.html#resi">Politica Resi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Hero background parallax
+    const heroBg = document.getElementById('heroBg');
+    if (heroBg) {
+      setTimeout(() => heroBg.classList.add('loaded'), 100);
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        heroBg.style.transform = `translateY(${y * 0.3}px) scale(1)`;
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogo Prodotti — GreenTech Solutions</title>
+  <meta name="description" content="Pannelli fotovoltaici EcoMax, inverter SmartGrid, batterie StoragePlus e kit residenziali completi. Scopri i prodotti GreenTech Solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero { position:relative; overflow:hidden; background:#0a1f0a; }
+    .page-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; opacity:.35; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(110deg,rgba(5,25,5,.95) 0%,rgba(20,70,20,.80) 60%,rgba(40,100,40,.55) 100%); }
+    .page-hero .container { position:relative; z-index:1; }
+    .product-card-img { height:200px; position:relative; overflow:hidden; }
+    .product-card-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .product-card:hover .product-card-img img { transform:scale(1.06); }
+    .product-card-img-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.45) 0%,transparent 60%); }
+  </style>
+</head>
+<body>
+
+  <div class="promo-banner">
+    🌸 <strong>PRIMAVERA26</strong> — Sconto 10% kit 6kW + StoragePlus a €3.990 &nbsp;|&nbsp; <a href="#promo">Vedi l'offerta ↓</a>
+  </div>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2s-3 0-5 3c2.5-1.5 5-1.5 5-1.5S13 10 11 12H9c0-2 2-4 2-4s-5 1-5 6h2c0-3 3-4 3-4a9 9 0 0 1-1 4H6l-1 2c1.5-.5 3-1 4-2 0 0 4 1 8-1 0-4 1-6 2-8-1 0-1 0-2 1z"/></svg>
+          </div>
+          GreenTech Solutions
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-siamo.html">Chi Siamo</a></li>
+          <li><a href="prodotti.html" class="active">Prodotti</a></li>
+          <li><a href="installazione.html">Installazione</a></li>
+          <li><a href="sostenibilita.html">Sostenibilità</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="assistenza.html">Assistenza</a></li>
+          <li><a href="assistenza.html#preventivo" class="nav-cta">Preventivo Gratuito</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="chi-siamo.html">Chi Siamo</a>
+        <a href="prodotti.html">Prodotti</a>
+        <a href="installazione.html">Installazione</a>
+        <a href="sostenibilita.html">Sostenibilità</a>
+        <a href="faq.html">FAQ</a>
+        <a href="assistenza.html">Assistenza</a>
+        <a href="assistenza.html#preventivo" class="nav-cta" style="margin-top:.5rem;display:block;text-align:center;">Preventivo Gratuito</a>
+      </nav>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=75');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Prodotti</span>
+      </div>
+      <h1>Catalogo Prodotti</h1>
+      <p>Pannelli fotovoltaici, inverter ibridi e sistemi di accumulo per la massima indipendenza energetica. Tutti certificati, tutti garantiti.</p>
+    </div>
+  </div>
+
+  <!-- Pannelli solari -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Pannelli Fotovoltaici</div>
+        <h2>Serie EcoMax</h2>
+        <p>Monocristallini ad alta efficienza, certificati IEC 61215 e IEC 61730. Garanzia prodotto 15 anni, rendimento 25 anni.</p>
+      </div>
+      <div class="product-grid">
+        <!-- EcoMax 400W -->
+        <div class="product-card fade-in">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=600&q=80" alt="Pannello EcoMax 400W" loading="lazy" />
+            <div class="product-card-img-overlay"></div>
+            <span class="product-badge">Bestseller</span>
+          </div>
+          <div class="product-body">
+            <h3>EcoMax 400W</h3>
+            <p>Pannello monocristallino di ultima generazione. Massima resa anche con bassa irradianza.</p>
+            <ul style="margin-top:.75rem;font-size:.85rem;color:var(--gray-600);display:flex;flex-direction:column;gap:.3rem;">
+              <li>⚡ Potenza: <strong>400W</strong></li>
+              <li>📊 Efficienza: <strong>21,5%</strong></li>
+              <li>📐 1722 × 1134 mm</li>
+              <li>⚖️ 19,5 kg</li>
+            </ul>
+            <div class="product-price">
+              <div class="price">€189 <span>IVA esclusa</span></div>
+              <a href="assistenza.html#preventivo" class="btn-sm">Richiedi info</a>
+            </div>
+          </div>
+        </div>
+        <!-- EcoMax 500W -->
+        <div class="product-card fade-in">
+          <div class="product-card-img">
+            <img src="https://images.unsplash.com/photo-1548075170-9ef9b4e49e0a?auto=format&fit=crop&w=600&q=80" alt="Pannello bifacciale EcoMax 500W" loading="lazy" />
+            <div class="product-card-img-overlay"></div>
+            <span class="product-badge">Bifacciale</span>
+          </div>
+          <div class="product-body">
+            <h3>EcoMax 500W</h3>
+            <p>Tecnologia bifacciale: assorbe luce sia dal fronte che dal retro per una produzione ancora maggiore.</p>
+            <ul style="margin-top:.75rem;font-size:.85rem;color:var(--gray-600);display:flex;flex-direction:column;gap:.3rem;">
+              <li>⚡ Potenza: <strong>500W</strong></li>
+              <li>📊 Efficienza: <strong>22,3%</strong></li>
+              <li>📐 2094 × 1038 mm</li>
+              <li>⚖️ 24 kg</li>
+            </ul>
+            <div class="product-price">
+              <div class="price">€249 <span>IVA esclusa</span></div>
+              <a href="assistenza.html#preventivo" class="btn-sm">Richiedi info</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garanzie pannelli -->
+      <div id="garanzie" style="margin-top:3rem;" class="fade-in">
+        <div class="section-header" style="margin-bottom:2rem;">
+          <div class="section-eyebrow">Garanzie Serie EcoMax</div>
+          <h2>Investimento protetto nel tempo</h2>
+        </div>
+        <div class="guarantee-grid">
+          <div class="guarantee-card fade-in">
+            <div class="guarantee-years">15 <span>anni</span></div>
+            <h3>Garanzia Prodotto</h3>
+            <p>Copertura su difetti di fabbricazione e anomalie strutturali per tutti i pannelli della serie EcoMax.</p>
+          </div>
+          <div class="guarantee-card fade-in">
+            <div class="guarantee-years">25 <span>anni</span></div>
+            <h3>Garanzia Rendimento</h3>
+            <p>Rendimento lineare garantito. Al 25° anno i pannelli producono ancora almeno il <strong>84,8%</strong> della potenza nominale.</p>
+          </div>
+          <div class="guarantee-card fade-in">
+            <div class="guarantee-years">10 <span>anni</span></div>
+            <h3>Garanzia Inverter SmartGrid</h3>
+            <p>Estendibile a 15 anni con supplemento di €290. Massima tranquillità sul cuore del tuo impianto.</p>
+          </div>
+          <div class="guarantee-card fade-in">
+            <div class="guarantee-years">10 <span>anni</span></div>
+            <h3>Garanzia Batteria StoragePlus</h3>
+            <p>Valida 10 anni o 6.000 cicli di carica/scarica. La tecnologia LFP garantisce lunga vita utile.</p>
+          </div>
+        </div>
+        <div class="card fade-in" style="margin-top:1.5rem;background:var(--green-tint);border-color:var(--green-pale);">
+          <p style="color:var(--green-dark);font-size:.9rem;">
+            <strong>Attivazione garanzia:</strong> registra il prodotto entro 30 giorni dall'installazione su <a href="#" style="color:var(--green-main);text-decoration:underline;">clienti.greentechsolutions.it</a>. La garanzia non copre danni da eventi atmosferici estremi, manomissione o installazione non eseguita da tecnici autorizzati GreenTech.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inverter e Batteria -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Sistema Ibrido</div>
+        <h2>Inverter & Accumulo</h2>
+        <p>SmartGrid e StoragePlus lavorano in sinergia per azzerare i consumi dalla rete e garantire continuità anche in caso di blackout.</p>
+      </div>
+      <div class="grid-2">
+        <!-- SmartGrid -->
+        <div class="card fade-in-left" style="border-top:4px solid #1565C0;">
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+            <div style="width:56px;height:56px;background:#E3F2FD;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#1565C0"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+              <h3 style="color:var(--dark);">Inverter SmartGrid 5kW</h3>
+              <span class="tag" style="background:#E3F2FD;color:#1565C0;">Inverter Ibrido</span>
+            </div>
+          </div>
+          <p>Inverter ibrido monofase con gestione accumulo integrata. Il cuore intelligente del tuo impianto: ottimizza l'autoconsumo, gestisce la batteria e si connette all'app Monitor.</p>
+          <ul style="margin-top:1rem;font-size:.875rem;color:var(--gray-600);display:flex;flex-direction:column;gap:.4rem;">
+            <li>⚡ Potenza nominale: <strong>5kW</strong></li>
+            <li>🔗 Monofase</li>
+            <li>📱 App GreenTech Monitor integrata</li>
+            <li>🔋 Gestione batteria nativa</li>
+            <li>🛡️ Garanzia 10 anni (est. 15 anni +€290)</li>
+          </ul>
+          <div class="product-price" style="margin-top:1.5rem;">
+            <div class="price">€1.490 <span>IVA esclusa</span></div>
+            <a href="assistenza.html#preventivo" class="btn-sm">Richiedi info</a>
+          </div>
+        </div>
+        <!-- StoragePlus -->
+        <div class="card fade-in-right" style="border-top:4px solid #E65100;">
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+            <div style="width:56px;height:56px;background:#FFF3E0;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#E65100"><path d="M7 20h10v-2H7v2zm0-4h10v-2H7v2zm0-4h10V10H7v2zm0-4h10V6H7v2zm-2 12h14v-2H5v2zM5 4v2h14V4H5z"/></svg>
+            </div>
+            <div>
+              <h3 style="color:var(--dark);">Batteria StoragePlus 10kWh</h3>
+              <span class="tag" style="background:#FFF3E0;color:#E65100;">Accumulo LFP</span>
+            </div>
+          </div>
+          <p>Accumulo al litio-ferro-fosfato (LFP): la chimica più sicura e duratura. Montaggio a parete, design compatto, silenzioso al 100%.</p>
+          <ul style="margin-top:1rem;font-size:.875rem;color:var(--gray-600);display:flex;flex-direction:column;gap:.4rem;">
+            <li>🔋 Capacità: <strong>10 kWh</strong></li>
+            <li>🔄 6.000 cicli garantiti</li>
+            <li>⚙️ Tecnologia LFP (sicura, stabile)</li>
+            <li>🏠 Montaggio a parete</li>
+            <li>🛡️ Garanzia 10 anni o 6.000 cicli</li>
+          </ul>
+          <div class="product-price" style="margin-top:1.5rem;">
+            <div class="price">€4.990 <span>IVA esclusa</span></div>
+            <a href="assistenza.html#preventivo" class="btn-sm">Richiedi info</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kit Residenziale -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Soluzione Completa</div>
+        <h2>Kit Fotovoltaico Residenziale 6kW</h2>
+        <p>Tutto quello che ti serve, in un'unica soluzione chiavi in mano.</p>
+      </div>
+      <div class="grid-2" style="align-items:start;">
+        <div class="fade-in-left">
+          <div class="card" style="border:none;background:linear-gradient(135deg,var(--green-tint),white);padding:2.5rem;">
+            <div class="section-eyebrow" style="margin-bottom:1rem;">Cosa include</div>
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <div style="display:flex;align-items:center;gap:.75rem;">
+                <div style="width:36px;height:36px;background:var(--green-main);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div><strong style="color:var(--dark);">15 × Pannelli EcoMax 400W</strong><br/><span style="font-size:.82rem;color:var(--gray-600);">Monocristallini, 21,5% efficienza</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;">
+                <div style="width:36px;height:36px;background:var(--green-main);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div><strong style="color:var(--dark);">Inverter SmartGrid 5kW</strong><br/><span style="font-size:.82rem;color:var(--gray-600);">Ibrido monofase, garanzia 10 anni</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;">
+                <div style="width:36px;height:36px;background:var(--green-main);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div><strong style="color:var(--dark);">Struttura di montaggio</strong><br/><span style="font-size:.82rem;color:var(--gray-600);">Adattabile a tutti i tipi di tetto</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:.75rem;">
+                <div style="width:36px;height:36px;background:var(--green-main);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div><strong style="color:var(--dark);">Cablaggio completo</strong><br/><span style="font-size:.82rem;color:var(--gray-600);">Cavi, connettori e quadro di protezione</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-in-right">
+          <div class="card" style="text-align:center;">
+            <div style="font-size:.85rem;color:var(--gray-400);margin-bottom:.5rem;">Prezzo chiavi in mano</div>
+            <div style="font-size:3.5rem;font-weight:800;color:var(--green-main);line-height:1;">€7.900</div>
+            <div style="font-size:.85rem;color:var(--gray-400);margin-bottom:1.5rem;">IVA esclusa · Installazione inclusa</div>
+            <div style="background:var(--green-tint);border-radius:var(--radius-md);padding:1rem;margin-bottom:1.5rem;font-size:.875rem;color:var(--green-dark);">
+              Con la <strong>detrazione fiscale 50%</strong> il costo effettivo scende a ~€3.950 in 10 anni
+            </div>
+            <a href="assistenza.html#preventivo" class="btn-primary btn-full">Richiedi Preventivo Gratuito</a>
+            <p style="font-size:.75rem;margin-top:.75rem;color:var(--gray-400);">Sopralluogo e preventivo senza impegno</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promozione -->
+  <section class="section-sm" id="promo">
+    <div class="container">
+      <div class="promo-section fade-in">
+        <div class="promo-inner">
+          <div>
+            <span class="promo-tag">🌸 Promozione Primavera 2026</span>
+            <h2>Sconto 10% + Batteria al prezzo speciale</h2>
+            <p>Dal 1° marzo al 30 aprile 2026: sconto del 10% sul kit residenziale 6kW e StoragePlus 10kWh a €3.990 invece di €4.990. Cumulabile con le detrazioni fiscali.</p>
+            <div class="promo-code">
+              Codice: <strong>PRIMAVERA26</strong>
+            </div>
+            <a href="assistenza.html#preventivo" class="btn-primary" style="margin-top:1.5rem;display:inline-flex;">Attiva l'offerta →</a>
+          </div>
+          <div class="promo-cta">
+            <div class="promo-price-box">
+              <div class="promo-price-old">€4.990</div>
+              <div class="promo-price-new">€3.990</div>
+              <div class="promo-price-sub">StoragePlus 10kWh<br/>IVA esclusa</div>
+              <div style="margin-top:1rem;font-size:.75rem;color:rgba(255,255,255,.5);">Installazioni entro 30/06/2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2s-3 0-5 3c2.5-1.5 5-1.5 5-1.5S13 10 11 12H9c0-2 2-4 2-4s-5 1-5 6h2c0-3 3-4 3-4a9 9 0 0 1-1 4H6l-1 2c1.5-.5 3-1 4-2 0 0 4 1 8-1 0-4 1-6 2-8-1 0-1 0-2 1z"/></svg>
+            </div>
+            GreenTech Solutions
+          </a>
+          <p>Specialisti nel fotovoltaico residenziale e commerciale dal 2015.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Azienda</h5>
+          <ul>
+            <li><a href="chi-siamo.html">Chi Siamo</a></li>
+            <li><a href="sostenibilita.html">Sostenibilità</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Soluzioni</h5>
+          <ul>
+            <li><a href="prodotti.html">Catalogo Prodotti</a></li>
+            <li><a href="installazione.html">Installazione</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h5>Contatti</h5>
+          <p>📞 <strong><a href="tel:0591234567">059 123 4567</a></strong></p>
+          <p>✉️ <a href="mailto:info@greentechsolutions.it">info@greentechsolutions.it</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GreenTech Solutions S.r.l.</span>
+        <div style="display:flex;gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
